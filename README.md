@@ -34,25 +34,6 @@ npm install -g happy-coder
 ```
 
 <h3 align="center">
-Run From Source (Repo Checkout)
-</h3>
-
-```bash
-# from repository root
-yarn cli --help
-yarn cli codex
-```
-
-<h3 align="center">
-Release (Maintainers)
-</h3>
-
-```bash
-# from repository root
-yarn release
-```
-
-<h3 align="center">
 Step 3: Start using `happy` instead of `claude` or `codex`
 </h3>
 
@@ -70,7 +51,12 @@ happy codex
 
 ```
 
-<div align="center"><img src="/.github/mascot.png" width="200" title="Happy Coder" alt="Happy Coder"/></div>
+## System Requirements
+
+- **Node.js**: >= 18.0.0
+- **npm**: >= 9.0.0
+- **Operating Systems**: macOS, Linux, Windows
+- **Claude Code or Codex** installed on your system
 
 ## How does it work?
 
@@ -83,14 +69,59 @@ On your computer, run `happy` instead of `claude` or `happy codex` instead of `c
 - ⚡ **Switch devices instantly** - Take control from phone or desktop with one keypress
 - 🔐 **End-to-end encrypted** - Your code never leaves your devices unencrypted
 - 🛠️ **Open source** - Audit the code yourself. No telemetry, no tracking
+- 🌐 **Web and Desktop** - Access from web browsers or desktop app
 
 ## 📦 Project Components
 
-- **[Happy App](https://github.com/slopus/happy/tree/main/packages/happy-app)** - Web UI + mobile client (Expo)
-- **[Happy CLI](https://github.com/slopus/happy/tree/main/packages/happy-cli)** - Command-line interface for Claude Code and Codex
+- **[Happy App](https://github.com/slopus/happy/tree/main/packages/happy-app)** - Web UI + mobile client (Expo + Tauri)
+- **[Happy CLI](https://github.com/slopus/happy/tree/main/packages/happy-cli)** - Command-line interface for Claude Code, Codex, and Gemini
 - **[Happy Agent](https://github.com/slopus/happy/tree/main/packages/happy-agent)** - Remote agent control CLI (create, send, monitor sessions)
-- **[Happy Server](https://github.com/slopus/happy/tree/main/packages/happy-server)** - Backend server for encrypted sync
-- **[Happy Wire](https://github.com/slopus/happy/tree/main/packages/happy-wire)** - Canonical wire specification package for Happy clients and services
+- **[Internal Documentation](https://github.com/slopus/happy/tree/main/docs)** - Protocol, backend architecture, and more
+
+## Run From Source (Repo Checkout)
+
+```bash
+# from repository root
+yarn install
+yarn cli --help
+yarn cli codex
+```
+
+## Release (Maintainers)
+
+```bash
+# from repository root
+yarn release
+```
+
+## 🛠️ Development Setup
+
+For detailed development setup instructions, including iOS, Android, and macOS desktop variant builds, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## 🤝 Contributing
+
+We welcome contributions! Here are some ways you can help:
+
+1. Report bugs and suggest features on our [Discord](https://discord.gg/fX9WBAhyfD)
+2. Submit pull requests for bug fixes or new features
+3. Improve documentation
+4. Help translate the app to more languages
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for more information.
+
+## ❓ Frequently Asked Questions
+
+**Q: Is Happy Coder free?**  
+A: Yes! Happy Coder is open source and free to use.
+
+**Q: Do I need Claude Code or Codex to use Happy Coder?**  
+A: Yes, Happy Coder is a wrapper around Claude Code and Codex, so you need to have them installed.
+
+**Q: Is my code secure?**  
+A: Yes! All communication is end-to-end encrypted. Your code never leaves your devices unencrypted.
+
+**Q: Can I use Happy Coder with multiple AI models?**  
+A: Yes! Happy Coder supports Claude Code, Codex, and Gemini.
 
 ## 🏠 Who We Are
 
@@ -101,6 +132,15 @@ We're engineers scattered across Bay Area coffee shops and hacker houses, consta
 - **[Documentation Website](https://happy.engineering/docs/)** - Learn how to use Happy Coder effectively
 - **[CONTRIBUTING.md](CONTRIBUTING.md)** - Development setup including iOS, Android, and macOS desktop variant builds
 - **[Edit docs at github.com/slopus/slopus.github.io](https://github.com/slopus/slopus.github.io)** - Help improve our documentation and guides
+- **[Internal Docs](https://github.com/slopus/happy/tree/main/docs)** - Protocol, architecture, and implementation details
+
+## Community & Support
+
+- **[Discord Server](https://discord.gg/fX9WBAhyfD)** - Join our community for support and discussions
+- **[GitHub Issues](https://github.com/slopus/happy/issues)** - Report bugs and request features
+- **[Twitter/X](https://twitter.com/happy_engineering)** - Follow us for updates
+
+<div align="center"><img src="/.github/mascot.png" width="200" title="Happy Coder" alt="Happy Coder"/></div>
 
 ## License
 
