@@ -199,6 +199,14 @@ export const en: TranslationStructure = {
         showFlavorIconsDescription: 'Display AI provider icons on session avatars',
         compactSessionView: 'Compact Session View',
         compactSessionViewDescription: 'Show active sessions in a more compact layout',
+        layout: 'Layout',
+        layoutDescription: 'Customize layout container widths',
+        maxWidth: 'Max Width',
+        maxWidthDescription: 'Set the maximum width for content containers',
+        maxWidthPrompt: 'Enter max width (px):',
+        headerMaxWidth: 'Header Max Width',
+        headerMaxWidthDescription: 'Set the maximum width for headers',
+        headerMaxWidthPrompt: 'Enter header max width (px):',
     },
 
     settingsFeatures: {

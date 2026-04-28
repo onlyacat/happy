@@ -7,10 +7,11 @@ import { useRouter } from 'expo-router';
 import * as Localization from 'expo-localization';
 import { useUnistyles, UnistylesRuntime } from 'react-native-unistyles';
 import { Switch } from '@/components/Switch';
-import { Appearance } from 'react-native';
+import { Appearance, TextInput } from 'react-native';
 import * as SystemUI from 'expo-system-ui';
 import { darkTheme, lightTheme } from '@/theme';
 import { t, getLanguageNativeName, SUPPORTED_LANGUAGES } from '@/text';
+import { useLayoutConfig, getDefaultMaxWidth, getDefaultHeaderMaxWidth } from '@/components/layout';
 
 // Define known avatar styles for this version of the app
 type KnownAvatarStyle = 'pixelated' | 'gradient' | 'brutalist';
@@ -33,6 +34,9 @@ export default function AppearanceSettingsScreen() {
     const [compactSessionView, setCompactSessionView] = useSettingMutable('compactSessionView');
     const [themePreference, setThemePreference] = useLocalSettingMutable('themePreference');
     const [preferredLanguage] = useSettingMutable('preferredLanguage');
+    const [customMaxWidth, setCustomMaxWidth] = useLocalSettingMutable('customMaxWidth');
+    const [customHeaderMaxWidth, setCustomHeaderMaxWidth] = useLocalSettingMutable('customHeaderMaxWidth');
+    const layoutConfig = useLayoutConfig();
     
     // Ensure we have a valid style for display, defaulting to gradient for unknown values
     const displayStyle: KnownAvatarStyle = isKnownAvatarStyle(avatarStyle) ? avatarStyle : 'gradient';
@@ -245,6 +249,46 @@ export default function AppearanceSettingsScreen() {
                         />
                     }
                 /> */}
+            </ItemGroup>
+
+            {/* Layout Settings */}
+            <ItemGroup title={t('settingsAppearance.layout')} footer={t('settingsAppearance.layoutDescription')}>
+                <Item
+                    title={t('settingsAppearance.maxWidth')}
+                    subtitle={t('settingsAppearance.maxWidthDescription')}
+                    icon={<Ionicons name="maximize-outline" size={29} color="#FF9500" />}
+                    detail={`${layoutConfig.maxWidth}px`}
+                    onPress={() => {
+                        const currentValue = customMaxWidth ?? getDefaultMaxWidth();
+                        const newValue = prompt(t('settingsAppearance.maxWidthPrompt'), String(currentValue));
+                        if (newValue !== null) {
+                            const parsed = parseInt(newValue, 10);
+                            if (!isNaN(parsed) && parsed > 0) {
+                                setCustomMaxWidth(parsed);
+                            } else if (newValue.trim() === '') {
+                                setCustomMaxWidth(undefined);
+                            }
+                        }
+                    }}
+                />
+                <Item
+                    title={t('settingsAppearance.headerMaxWidth')}
+                    subtitle={t('settingsAppearance.headerMaxWidthDescription')}
+                    icon={<Ionicons name="arrow-left-right-outline" size={29} color="#FF9500" />}
+                    detail={`${layoutConfig.headerMaxWidth}px`}
+                    onPress={() => {
+                        const currentValue = customHeaderMaxWidth ?? getDefaultHeaderMaxWidth();
+                        const newValue = prompt(t('settingsAppearance.headerMaxWidthPrompt'), String(currentValue));
+                        if (newValue !== null) {
+                            const parsed = parseInt(newValue, 10);
+                            if (!isNaN(parsed) && parsed > 0) {
+                                setCustomHeaderMaxWidth(parsed);
+                            } else if (newValue.trim() === '') {
+                                setCustomHeaderMaxWidth(undefined);
+                            }
+                        }
+                    }}
+                />
             </ItemGroup>
 
             {/* Colors */}

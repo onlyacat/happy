@@ -1,12 +1,12 @@
+import { useMemo } from 'react';
 import { Dimensions, Platform } from 'react-native';
 import { getDeviceType } from '@/utils/responsive';
 import { isRunningOnMac } from '@/utils/platform';
+import { useLocalSettings } from '@/sync/storage';
 
-// Calculate max width based on device type
-function getMaxWidth(): number {
+export function getDefaultMaxWidth(): number {
     const deviceType = getDeviceType();
     
-    // For phones, use the max dimension (width or height)
     if (deviceType === 'phone' && Platform.OS !== 'web') {
         const { width, height } = Dimensions.get('window');
         return Math.max(width, height);
@@ -16,15 +16,12 @@ function getMaxWidth(): number {
         return Number.POSITIVE_INFINITY;
     }
     
-    // For tablets and web, use 700px
     return 800;
 }
 
-// Calculate max width based on device type
-function getMaxLayoutWidth(): number {
+export function getDefaultHeaderMaxWidth(): number {
     const deviceType = getDeviceType();
     
-    // For phones, use the max dimension (width or height)
     if (deviceType === 'phone' && Platform.OS !== 'web') {
         const { width, height } = Dimensions.get('window');
         return Math.max(width, height);
@@ -34,11 +31,21 @@ function getMaxLayoutWidth(): number {
         return 1400;
     }
     
-    // For tablets and web, use 700px
     return 800;
 }
 
+export function useLayoutConfig() {
+    const localSettings = useLocalSettings();
+    
+    return useMemo(() => {
+        const maxWidth = localSettings.customMaxWidth ?? getDefaultMaxWidth();
+        const headerMaxWidth = localSettings.customHeaderMaxWidth ?? getDefaultHeaderMaxWidth();
+        
+        return { maxWidth, headerMaxWidth };
+    }, [localSettings.customMaxWidth, localSettings.customHeaderMaxWidth]);
+}
+
 export const layout = {
-    maxWidth: getMaxLayoutWidth(),
-    headerMaxWidth: getMaxWidth()
+    maxWidth: getDefaultHeaderMaxWidth(),
+    headerMaxWidth: getDefaultMaxWidth()
 }
